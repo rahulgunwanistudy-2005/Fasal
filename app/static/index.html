@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#143c2d">
+  <meta name="description" content="Fasal turns uncertain mandi prices into one safe, explainable selling decision.">
+  <meta property="og:title" content="Fasal | The safest better selling decision">
+  <meta property="og:description" content="Risk-aware market routing with an exact Decision Receipt.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/static/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Fasal | Risk-aware market routing</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#decision-form">Skip to decision form</a>
+  <noscript><div class="noscript-message"><strong>Fasal needs JavaScript to run the decision engine interface.</strong><span>You can still verify the backend with <code>python scripts/reproduce_demo_receipt.py</code> or open <code>/docs</code> for the API.</span></div></noscript>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Fasal home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 42 42"><path d="M8 30C8 18 15 9 30 7c1 15-5 25-18 27"/><path d="M11 32c7-9 12-13 21-18"/></svg>
+      </span>
+      <span><strong>Fasal</strong><small>Risk-aware market routing</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="status-pill" id="system-status"><i></i> Replay ready</span>
+      <label class="language-control"><span class="sr-only">Interface language</span><select id="language-select" aria-label="Interface language"><option value="en">EN</option><option value="hi">हिं</option><option value="kn">ಕ</option></select></label>
+      <button class="button button-ghost" id="judge-mode-button" type="button" aria-haspopup="dialog" aria-controls="judge-overlay" aria-expanded="false">
+        <span class="button-icon">▶</span> Run Judge Mode
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Smart Supply Chain Optimization</p>
+        <h1>Do not chase the highest price.<br><em>Choose the safest better decision.</em></h1>
+        <p class="hero-lead">Fasal weighs mandi prices, spoilage, transport, commission, cash urgency and downside risk, then gives a farmer one action that survives the math.</p>
+        <div class="proof-row" aria-label="Product principles">
+          <span>Real solver</span><span>Exact rupee receipt</span><span>Offline replay</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-label="Illustration of routing harvest from Kolar to a recommended market">
+        <div class="visual-card">
+          <div class="visual-header"><span id="hero-sale-window">Replay decision loading</span><span class="mini-tag">Fasal Safe</span></div>
+          <div class="route-map">
+            <div class="map-grid"></div>
+            <svg class="route-line" viewBox="0 0 520 260" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M74 183 C160 160, 180 72, 300 108 S420 186, 470 62"/>
+            </svg>
+            <div class="map-node origin"><b>K</b><span>Kolar</span></div>
+            <div class="map-node destination"><b id="hero-destination-letter">→</b><span id="hero-destination">Best feasible market</span></div>
+            <div class="crop-orb"><span>🍅</span><small id="hero-quantity">Lot</small></div>
+          </div>
+          <div class="visual-total">
+            <div><small>Expected after costs</small><strong id="hero-net">₹—</strong></div>
+            <div class="uplift-chip" id="hero-uplift">Run replay to compare</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="decision-zone shell" id="decision-zone">
+      <div class="input-panel reveal" id="decision-form">
+        <div class="section-heading compact">
+          <p class="eyebrow">Your harvest</p>
+          <h2>Tell Fasal what matters.</h2>
+          <p>One sentence or four fields. The language layer extracts constraints. The solver owns every number.</p>
+        </div>
+
+        <div class="voice-box">
+          <button id="voice-button" class="voice-button" type="button" aria-label="Speak harvest details">
+            <span class="mic-ring"><span>●</span></span>
+            <span><strong>Speak harvest details</strong><small>English, हिन्दी or ಕನ್ನಡ</small></span>
+          </button>
+          <textarea id="transcript" maxlength="1000" rows="3" aria-label="Harvest transcript" aria-describedby="extract-status">I have four quintals of tomato near Kolar. I need money within three days. I can travel about eighty five kilometres.</textarea>
+          <button id="extract-button" class="text-action" type="button">Extract fields from sentence →</button>
+          <p class="microcopy" id="extract-status">Deterministic fallback is active. No audio is stored.</p>
+        </div>
+
+        <form id="harvest-form">
+          <div class="field-grid">
+            <label><span>Quantity</span><div class="input-with-unit"><input id="quantity" type="number" min="0.1" max="100" step="0.1" value="4" required><b>quintals</b></div></label>
+            <label><span>Cash needed within</span><div class="input-with-unit"><input id="deadline" type="number" min="0" max="7" step="1" value="3" required><b>days</b></div></label>
+            <label><span>Maximum travel</span><div class="input-with-unit"><input id="distance" type="number" min="0" max="500" step="1" value="85" required><b>km</b></div></label>
+            <label><span>Risk preference</span><select id="risk-profile"><option value="careful">Careful</option><option value="balanced" selected>Balanced</option><option value="opportunistic">Opportunistic</option></select></label>
+          </div>
+          <div class="form-note"><span>Demo mode</span><p>The bundled dataset is a clearly labeled synthetic replay. Replace it with frozen Agmarknet snapshots before claiming historical impact.</p></div>
+          <button class="button button-primary button-large" id="recommend-button" type="submit"><span>Find my safest better sale</span><b>→</b></button>
+        </form>
+      </div>
+
+      <div class="receipt-panel reveal" id="receipt-panel" aria-live="polite">
+        <div class="receipt-loading" id="receipt-loading">
+          <div class="loader"><i></i><i></i><i></i></div>
+          <strong>Evaluating market and day combinations</strong>
+          <span>Forecasts → costs → spoilage → downside risk → safety gate</span>
+        </div>
+        <div class="receipt-error" id="receipt-error" role="alert" hidden>
+          <strong>Could not generate the decision</strong>
+          <span>Check the inputs and try again.</span>
+        </div>
+
+        <article class="receipt" id="receipt" hidden>
+          <div class="receipt-topline"><span class="receipt-label">Decision Receipt</span><span class="classification" id="classification">Synthetic fixture</span></div>
+          <div class="offline-warning" id="offline-warning" role="status" hidden>Offline fallback: this is the last saved receipt, not a fresh recommendation.</div>
+          <div class="action-block">
+            <div>
+              <span class="recommended-label">Recommended</span>
+              <p class="sale-window" id="sale-window">Sale window loading</p>
+              <h2 id="market-name">Loading recommendation…</h2>
+              <p id="route-summary">Route and lot details loading</p>
+            </div>
+            <div class="decision-seal" aria-hidden="true"><span>SAFE</span><b>✓</b></div>
+          </div>
+
+          <div class="money-row">
+            <div class="money-main"><small>Expected after all costs</small><strong id="expected-net">₹—</strong><span id="uplift-text">Waiting for the solver</span></div>
+            <div class="chance-card"><div class="chance-ring" id="chance-ring"><span id="probability">—</span></div><p>chance of earning more than local sale</p><div class="bad-case"><small>Conservative bad case</small><strong id="bad-case-net">₹—</strong></div></div>
+          </div>
+
+          <div class="safety-message" id="safety-message"><span>◆</span><p>Decision reason loading from the receipt.</p></div>
+
+          <details class="breakdown-card" id="breakdown-details">
+            <summary><span><b>Exact rupee breakdown</b><small>Price, spoilage, travel and market fees</small></span><span aria-hidden="true">＋</span></summary>
+            <div class="card-title"><h3>Where the extra money comes from</h3><button class="icon-button" id="speak-button" type="button" aria-label="Read recommendation aloud">🔊</button></div>
+            <div class="breakdown-list" id="breakdown-list"></div>
+            <div class="reconcile-row"><span>Exact uplift</span><strong id="reconciled-uplift">₹—</strong></div>
+          </details>
+
+          <div class="freshness-row"><span>Last market update</span><strong id="freshness">Loading timestamp</strong></div>
+          <div class="receipt-actions">
+            <button class="button button-secondary" id="compare-button" type="button">Compare all three plans</button>
+            <button class="button button-ghost" id="download-button" type="button">Export JSON receipt</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="comparison-section shell" id="comparison-section" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">The risk protection moment</p>
+        <h2>Highest average is not the same as safest better.</h2>
+        <p>Each plan uses the same prices, costs and constraints. Only the decision policy changes.</p>
+      </div>
+      <div class="comparison-grid" id="comparison-grid"></div>
+    </section>
+
+    <section class="evidence-section shell" id="evidence-section">
+      <div class="evidence-intro reveal">
+        <p class="eyebrow">Judge evidence</p>
+        <h2>Nothing important is hidden behind the interface.</h2>
+        <p>Open the technical drawer to inspect active constraints, scenario count, provenance, objective and exclusions.</p>
+        <button class="button button-secondary" id="evidence-button" type="button" aria-controls="evidence-drawer" aria-expanded="false">Open evidence drawer</button>
+      </div>
+      <div class="evidence-drawer" id="evidence-drawer" hidden>
+        <div class="evidence-grid">
+          <div><small>Optimization class</small><strong>Finite-horizon stochastic action optimizer</strong></div>
+          <div><small>Risk objective</small><strong>Expected net + lower-tail CVaR</strong></div>
+          <div><small>Scenario engine</small><strong id="scenario-meta">500 correlated scenarios</strong></div>
+          <div><small>Candidate proof</small><strong id="candidate-meta">Waiting for receipt</strong></div>
+        </div>
+        <div class="evidence-columns">
+          <div><h3>Active constraints</h3><ul><li>Inventory conservation</li><li>Vehicle capacity</li><li>Market operating day</li><li>Cash deadline</li><li>Maximum distance</li></ul></div>
+          <div><h3>Excluded actions</h3><ul id="excluded-list"><li>Loading receipt…</li></ul></div>
+          <div><h3>Provenance</h3><dl id="provenance-list"><div><dt>Replay</dt><dd>kolar-tomato-demo-001</dd></div></dl></div>
+        </div>
+        <div class="evidence-proof">
+          <div><h3>Risk-neutral versus Fasal Safe</h3><div id="evidence-risk-comparison">Waiting for receipt…</div></div>
+          <div><h3>Reproduce and verify</h3><code>python scripts/reproduce_demo_receipt.py</code><p id="receipt-digest">Receipt digest loading…</p></div>
+          <div><h3>Evidence status</h3><p id="evidence-status">Synthetic engineering fixture. Historical and live impact claims are blocked.</p><p id="calibration-status">Loading calibration artifact…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="backtest-section shell" id="backtest-section">
+      <div class="backtest-card reveal">
+        <div class="section-heading compact"><p class="eyebrow">Walk-forward engineering check</p><h2>Test the whole policy, not just the forecast.</h2></div>
+        <div class="metric-strip" id="metric-strip"><div><strong>—</strong><span>replay days</span></div><div><strong>—</strong><span>better than local</span></div><div><strong>—</strong><span>median uplift</span></div><div><strong>—</strong><span>mean oracle regret</span></div></div>
+        <div class="chart-wrap"><canvas id="policy-chart" width="900" height="300" role="img" aria-label="Policy mean net proceeds comparison chart"></canvas></div>
+        <table class="sr-only" id="policy-table"><caption>Policy mean net proceeds</caption><thead><tr><th scope="col">Policy</th><th scope="col">Mean net proceeds</th></tr></thead><tbody id="policy-table-body"></tbody></table>
+        <div class="claim-warning"><span>Evidence label</span><p id="backtest-warning">Synthetic engineering fixture. These numbers are not a historical farmer-impact claim.</p></div>
+      </div>
+    </section>
+
+    <section class="architecture-section shell">
+      <div class="section-heading"><p class="eyebrow">Failure-resistant by design</p><h2>The decision still works when the internet does not.</h2></div>
+      <div class="architecture-flow reveal">
+        <div class="arch-node"><span>01</span><strong>Farmer constraints</strong><small>voice or validated form</small></div>
+        <i>→</i><div class="arch-node"><span>02</span><strong>Quantile forecasts</strong><small>P10 · P50 · P90</small></div>
+        <i>→</i><div class="arch-node featured"><span>03</span><strong>OR engine</strong><small>costs · constraints · CVaR</small></div>
+        <i>→</i><div class="arch-node"><span>04</span><strong>Decision Receipt</strong><small>one action · exact rupees</small></div>
+      </div>
+      <div class="fallback-row"><span>Gemini fails → structured form</span><span>Routes fail → cached matrix</span><span>Live feed fails → frozen replay</span><span>Candidate fails → local fallback</span></div>
+    </section>
+  </main>
+
+  <footer class="footer shell"><div><strong>Fasal</strong><p>Not another price app. The safest better selling decision.</p></div><div><span>Built for ORION</span><span>Tomato · Kolar cluster · 3-day horizon</span></div></footer>
+
+  <div class="judge-overlay" id="judge-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="judge-title">
+    <div class="judge-shell">
+      <div class="judge-top"><span>FASAL · 30 SECOND JUDGE MODE</span><button id="judge-close" type="button" aria-label="Close judge mode">×</button></div>
+      <div class="judge-progress"><i id="judge-progress"></i></div>
+      <div class="judge-content">
+        <span class="judge-step" id="judge-step">01 / 05</span>
+        <h2 id="judge-title">The missing decision</h2>
+        <p id="judge-copy">Price apps tell a farmer what happened. Fasal tells them what to safely do next.</p>
+        <div class="judge-visual" id="judge-visual"></div>
+      </div>
+      <div class="judge-bottom"><button id="judge-prev" type="button" aria-label="Previous judge step">←</button><button id="judge-pause" type="button" aria-label="Pause Judge Mode">Pause</button><button id="judge-restart" type="button" aria-label="Restart Judge Mode">Restart</button><span id="judge-timer">00:30</span><button id="judge-skip" type="button" aria-label="Skip to final judge step">Skip</button><button id="judge-next" type="button" aria-label="Next judge step">→</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+services:
+  fasal:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      FASAL_ENV: demo
+      FASAL_DB_PATH: /data/fasal.db
+      FASAL_ALLOWED_ORIGINS: http://localhost:8000
+      FASAL_RATE_LIMIT_PER_MINUTE: 120
+      FASAL_LOG_LEVEL: INFO
+    volumes:
+      - fasal-data:/data
+volumes:
+  fasal-data:

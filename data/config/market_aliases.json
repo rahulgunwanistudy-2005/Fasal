@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "aliases": {
+    "bangarpet": "KA-KOLAR-BANGARPET",
+    "bangarpet apmc": "KA-KOLAR-BANGARPET",
+    "chintamani": "KA-CHIKKABALLAPUR-CHINTAMANI",
+    "chintamani apmc": "KA-CHIKKABALLAPUR-CHINTAMANI",
+    "kolar": "KA-KOLAR-KOLAR",
+    "kolar apmc": "KA-KOLAR-KOLAR",
+    "mulbagal": "KA-KOLAR-MULBAGAL",
+    "mulbagal apmc": "KA-KOLAR-MULBAGAL"
+  }
+}

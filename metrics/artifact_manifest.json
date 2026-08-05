@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "artifacts": {
+    "metrics/synthetic_backtest.json": {
+      "sha256": "dd819edca726ecf547deabd1f846754f00b28eccc0ebfd4a0e6a74a9c9fd3a8b",
+      "evidence_classification": "synthetic_fixture",
+      "claim_safe": false
+    },
+    "metrics/latest_submission_metrics.json": {
+      "sha256": "dd819edca726ecf547deabd1f846754f00b28eccc0ebfd4a0e6a74a9c9fd3a8b",
+      "evidence_classification": "synthetic_fixture",
+      "claim_safe": false
+    },
+    "metrics/final_backtest.json": {
+      "sha256": "dd819edca726ecf547deabd1f846754f00b28eccc0ebfd4a0e6a74a9c9fd3a8b",
+      "evidence_classification": "synthetic_fixture",
+      "claim_safe": false
+    }
+  }
+}

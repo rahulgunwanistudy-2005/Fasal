@@ -1,0 +1,95 @@
+{
+  "evidence_classification": "synthetic_fixture",
+  "generated_at": "2026-08-05T00:00:00+00:00",
+  "evaluation_days": 146,
+  "primary_baseline": "B0 nearest market today",
+  "metrics": {
+    "mean_uplift_inr": 1519.87,
+    "median_uplift_inr": 1205.52,
+    "mean_uplift_inr_per_quintal": 379.97,
+    "median_uplift_inr_per_quintal": 301.38,
+    "mean_uplift_pct": 21.69,
+    "probability_better_than_baseline": 0.8836,
+    "p10_uplift_inr": 0.0,
+    "lower_tail_cvar_uplift_inr": -55.78,
+    "mean_regret_vs_oracle_inr": 494.39,
+    "worst_case_uplift_inr": -579.47
+  },
+  "policies": {
+    "B0": {
+      "mean_net_inr": 6932.84,
+      "median_net_inr": 6930.42,
+      "p10_net_inr": 5834.8
+    },
+    "B1": {
+      "mean_net_inr": 8469.15,
+      "median_net_inr": 8135.92,
+      "p10_net_inr": 6519.38
+    },
+    "B2": {
+      "mean_net_inr": 7616.63,
+      "median_net_inr": 7578.88,
+      "p10_net_inr": 4357.96
+    },
+    "B3": {
+      "mean_net_inr": 7921.52,
+      "median_net_inr": 7902.85,
+      "p10_net_inr": 5275.33
+    },
+    "B4": {
+      "mean_net_inr": 8452.71,
+      "median_net_inr": 8106.25,
+      "p10_net_inr": 6493.29
+    },
+    "Oracle": {
+      "mean_net_inr": 8947.1,
+      "median_net_inr": 8544.54,
+      "p10_net_inr": 7301.28
+    }
+  },
+  "selection_counts": {
+    "Chintamani APMC": 50,
+    "Kolar APMC": 14,
+    "Bengaluru K.R. Market": 74,
+    "Bangarpet APMC": 8
+  },
+  "forecast_evaluation": {
+    "pinball_loss": {
+      "p10": 91.98,
+      "p50": 176.43,
+      "p90": 94.63
+    },
+    "empirical_interval_coverage": 0.961,
+    "target_interval_coverage": 0.8,
+    "mean_interval_width_inr_per_quintal": 1769.16,
+    "calibration_warning": "Synthetic interval coverage is 96.1%, outside the 80% target tolerance."
+  },
+  "diagnostics": {
+    "selection_counts_by_market": {
+      "Chintamani APMC": 50,
+      "Kolar APMC": 14,
+      "Bengaluru K.R. Market": 74,
+      "Bangarpet APMC": 8
+    },
+    "selection_counts_by_day": {
+      "0": 140,
+      "1": 5,
+      "2": 1
+    },
+    "fallback_rate": 0.0959,
+    "infeasible_action_rate": 0.0769,
+    "data_coverage_exclusions": 0
+  },
+  "ablations": {
+    "forecasting_value_vs_nearest_inr": 683.8,
+    "economics_value_vs_forecast_inr": 304.88,
+    "risk_aware_value_vs_risk_neutral_inr": 531.19,
+    "spoilage_modeling_enabled": true,
+    "hard_feasibility_enabled": true
+  },
+  "data_hash": "ee47dde9a4d01ebf5a13a4f8da60eab65ec4ccf789328d7599e8f2f49a45e7e0",
+  "model_version": "rolling-seasonal-quantile-synthetic-v1",
+  "solver_version": "fasal-risk-engine-v1.0.1",
+  "claim_safe": false,
+  "warning": "These results come from a generated market series and are engineering evidence only. Replace them with a leakage-safe Agmarknet walk-forward backtest before making impact claims."
+}

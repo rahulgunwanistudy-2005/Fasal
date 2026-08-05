@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "unit": "INR per quintal unless the field name states otherwise",
+  "classification": "prototype_assumption",
+  "markets": {
+    "KA-KOLAR-KOLAR": {"commission_rate": 0.015, "handling_inr": 100, "packing_inr": 80},
+    "KA-CHIKKABALLAPUR-CHINTAMANI": {"commission_rate": 0.015, "handling_inr": 120, "packing_inr": 80},
+    "KA-KOLAR-BANGARPET": {"commission_rate": 0.016, "handling_inr": 120, "packing_inr": 80},
+    "KA-KOLAR-MULBAGAL": {"commission_rate": 0.016, "handling_inr": 130, "packing_inr": 80}
+  },
+  "warning": "Prototype assumptions. Validate sources and effective dates before operational use."
+}

@@ -1,0 +1,1 @@
+"""Fasal application package."""

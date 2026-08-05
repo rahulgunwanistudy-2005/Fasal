@@ -1,0 +1,211 @@
+{
+  "recommendation_id": "rec_0000000000000000",
+  "trace_id": "trace_reproducible_demo",
+  "receipt_digest": "16478c931c3c4ea3836484bc6d2dbbdf9a1651cf50854e06465783420fd04fbe",
+  "mode": "replay",
+  "status": "recommended",
+  "action": {
+    "action_id": "KA-CHIKKABALLAPUR-CHINTAMANI-d1",
+    "action": "hold_then_sell",
+    "market_id": "KA-CHIKKABALLAPUR-CHINTAMANI",
+    "market_name": "Chintamani APMC",
+    "day": 1,
+    "sale_window": "Tomorrow, 6:30 AM to 9:00 AM",
+    "distance_km": 39.0,
+    "duration_minutes": 58,
+    "quantity_quintal": 4.0,
+    "is_baseline": false
+  },
+  "economics": {
+    "expected_net_inr": 8287.27,
+    "p10_net_inr": 7091.89,
+    "lower_cvar_net_inr": 6754.84,
+    "expected_price_inr_per_quintal": 2470.98,
+    "expected_breakdown": {
+      "gross_inr": 9449.01,
+      "transport_inr": 820.0,
+      "commission_inr": 141.74,
+      "handling_inr": 120.0,
+      "packing_inr": 80.0,
+      "net_inr": 8287.27,
+      "sellable_quantity_quintal": 3.824,
+      "estimated_spoilage_quantity_quintal": 0.176
+    }
+  },
+  "baseline": {
+    "policy": "nearest feasible mandi today",
+    "action": {
+      "action_id": "KA-KOLAR-KOLAR-d0",
+      "action": "sell",
+      "market_id": "KA-KOLAR-KOLAR",
+      "market_name": "Kolar APMC",
+      "day": 0,
+      "sale_window": "Today, 9:00 AM to 11:00 AM",
+      "distance_km": 5.0,
+      "duration_minutes": 14,
+      "quantity_quintal": 4.0,
+      "is_baseline": true
+    },
+    "expected_net_inr": 6558.29,
+    "p10_net_inr": 6362.78
+  },
+  "expected_uplift_inr": 1728.98,
+  "risk": {
+    "alpha": 0.9,
+    "beta": 0.55,
+    "probability_beat_baseline": 0.986,
+    "p10_uplift_inr": 616.86,
+    "lower_cvar_uplift_inr": 281.65,
+    "safety_gate_passed": true,
+    "safety_gate_reasons": []
+  },
+  "decomposition": {
+    "price_effect_inr": 2715.01,
+    "spoilage_effect_inr": -309.95,
+    "transport_effect_inr": -620.0,
+    "commission_effect_inr": -36.08,
+    "handling_effect_inr": -20.0,
+    "packing_effect_inr": -0.0,
+    "total_uplift_inr": 1728.98,
+    "reconciliation_error_inr": 0.0
+  },
+  "comparisons": [
+    {
+      "label": "Local today",
+      "action": {
+        "action_id": "KA-KOLAR-KOLAR-d0",
+        "action": "sell",
+        "market_id": "KA-KOLAR-KOLAR",
+        "market_name": "Kolar APMC",
+        "day": 0,
+        "sale_window": "Today, 9:00 AM to 11:00 AM",
+        "distance_km": 5.0,
+        "duration_minutes": 14,
+        "quantity_quintal": 4.0,
+        "is_baseline": true
+      },
+      "expected_net_inr": 6558.29,
+      "p10_net_inr": 6362.78,
+      "lower_cvar_net_inr": 6282.21,
+      "probability_beat_baseline": 0.0,
+      "selected": false
+    },
+    {
+      "label": "Highest expected revenue",
+      "action": {
+        "action_id": "KA-BENGALURU-KR-MARKET-d1",
+        "action": "hold_then_sell",
+        "market_id": "KA-BENGALURU-KR-MARKET",
+        "market_name": "Bengaluru K.R. Market",
+        "day": 1,
+        "sale_window": "Tomorrow, 5:30 AM to 8:30 AM",
+        "distance_km": 72.0,
+        "duration_minutes": 112,
+        "quantity_quintal": 4.0,
+        "is_baseline": false
+      },
+      "expected_net_inr": 9242.36,
+      "p10_net_inr": 3612.33,
+      "lower_cvar_net_inr": 2060.24,
+      "probability_beat_baseline": 0.736,
+      "selected": false
+    },
+    {
+      "label": "Fasal Safe",
+      "action": {
+        "action_id": "KA-CHIKKABALLAPUR-CHINTAMANI-d1",
+        "action": "hold_then_sell",
+        "market_id": "KA-CHIKKABALLAPUR-CHINTAMANI",
+        "market_name": "Chintamani APMC",
+        "day": 1,
+        "sale_window": "Tomorrow, 6:30 AM to 9:00 AM",
+        "distance_km": 39.0,
+        "duration_minutes": 58,
+        "quantity_quintal": 4.0,
+        "is_baseline": false
+      },
+      "expected_net_inr": 8287.27,
+      "p10_net_inr": 7091.89,
+      "lower_cvar_net_inr": 6754.84,
+      "probability_beat_baseline": 0.986,
+      "selected": true
+    }
+  ],
+  "assumptions": [
+    "Whole-lot, single-trip finite-horizon action optimizer",
+    "Spoilage reduces sellable quantity once and is not double counted",
+    "Transport, commission, handling and packing are included before comparison",
+    "Price scenarios preserve cross-market and time correlation through a Gaussian copula",
+    "This bundled replay is synthetic and cannot support a historical uplift claim",
+    "Replay decisions use the frozen decision date 2026-07-15; request harvest time is not used in replay mode.",
+    "Replay routes and forecasts are valid only for origin Kolar, Karnataka and variety other."
+  ],
+  "data_freshness": {
+    "price_data_as_of": "2026-07-15T06:00:00+05:30",
+    "route_data_as_of": "2026-07-10T12:00:00+05:30",
+    "is_stale": false,
+    "warning": null
+  },
+  "fallback": {
+    "action_id": "KA-KOLAR-KOLAR-d0",
+    "action": "sell",
+    "market_id": "KA-KOLAR-KOLAR",
+    "market_name": "Kolar APMC",
+    "day": 0,
+    "sale_window": "Today, 9:00 AM to 11:00 AM",
+    "distance_km": 5.0,
+    "duration_minutes": 14,
+    "quantity_quintal": 4.0,
+    "is_baseline": true
+  },
+  "explanation_facts": [
+    "Chintamani APMC has an expected net of ₹8,287 after costs.",
+    "The local-today baseline is ₹6,558 after costs.",
+    "The chance of beating the local sale is 99%.",
+    "The worst-tail average net is ₹6,755 at alpha 0.90.",
+    "Holding is recommended only because the forecasted price gain remains positive after spoilage and travel costs."
+  ],
+  "solver": {
+    "algorithm": "finite-horizon whole-lot stochastic action optimizer with lower-tail CVaR",
+    "candidate_count": 7,
+    "feasible_candidate_count": 6,
+    "excluded_actions": {
+      "KA-KOLAR-BANGARPET-d3": [
+        "market_closed"
+      ]
+    },
+    "latency_ms": 0.0,
+    "objective": "maximize (1-beta)*expected_net + beta*lower_CVaR"
+  },
+  "provenance": {
+    "evidence_classification": "synthetic_fixture",
+    "data_source": "Bundled synthetic fixture. Replace with versioned Agmarknet snapshots before claiming historical impact.",
+    "replay_id": "kolar-tomato-demo-001",
+    "data_hash": "4d15b55145e36ed73ad88a105989de1c33eeeea15dce04e9c8c2afd40c368c7a",
+    "model_version": "fasal-quantile-fixture-v1",
+    "solver_version": "fasal-risk-engine-v1.0.1",
+    "scenario_seed": 4026,
+    "scenario_count": 500,
+    "generated_at": "2026-08-05T00:00:00+00:00",
+    "claim_safe": false
+  },
+  "decision_inputs": {
+    "crop": "tomato",
+    "variety": "other",
+    "quantity_quintal": 4.0,
+    "origin": "Kolar, Karnataka",
+    "cash_deadline_days": 3,
+    "max_distance_km": 85.0,
+    "vehicle_capacity_quintal": 10.0,
+    "spoilage_rate_per_day": 0.045,
+    "risk_profile": "balanced",
+    "risk_beta": 0.55,
+    "alpha": 0.9,
+    "min_probability_beat_baseline": 0.6,
+    "min_p10_uplift_inr": 0.0,
+    "min_expected_uplift_inr": 150.0,
+    "mode": "replay",
+    "replay_id": "kolar-tomato-demo-001",
+    "language": "en"
+  }
+}

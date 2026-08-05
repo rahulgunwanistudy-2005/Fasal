@@ -1,0 +1,259 @@
+{
+  "replay_id": "kolar-tomato-demo-001",
+  "title": "Kolar tomato decision replay",
+  "description": "A frozen, reproducible demonstration fixture designed to exercise the full risk-aware decision pipeline.",
+  "evidence_classification": "synthetic_fixture",
+  "claim_safe": false,
+  "decision_date": "2026-07-15",
+  "price_data_as_of": "2026-07-15T06:00:00+05:30",
+  "route_data_as_of": "2026-07-10T12:00:00+05:30",
+  "data_source": "Bundled synthetic fixture. Replace with versioned Agmarknet snapshots before claiming historical impact.",
+  "scenario_seed": 4026,
+  "scenario_count": 500,
+  "model_version": "fasal-quantile-fixture-v1",
+  "solver_version": "fasal-risk-engine-v1.0.1",
+  "origin": "Kolar, Karnataka",
+  "crop": "tomato",
+  "markets": [
+    {
+      "market_id": "KA-KOLAR-KOLAR",
+      "name": "Kolar APMC",
+      "district": "Kolar",
+      "latitude": 13.1362,
+      "longitude": 78.1291,
+      "distance_km": 5.0,
+      "duration_minutes": 14,
+      "operating_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "commission_rate": 0.015,
+      "fixed_transport_inr": 160.0,
+      "variable_transport_inr_per_km": 8.0,
+      "handling_inr": 100.0,
+      "packing_inr": 80.0
+    },
+    {
+      "market_id": "KA-CHIKKABALLAPUR-CHINTAMANI",
+      "name": "Chintamani APMC",
+      "district": "Chikkaballapur",
+      "latitude": 13.4005,
+      "longitude": 78.0518,
+      "distance_km": 39.0,
+      "duration_minutes": 58,
+      "operating_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "commission_rate": 0.015,
+      "fixed_transport_inr": 430.0,
+      "variable_transport_inr_per_km": 10.0,
+      "handling_inr": 120.0,
+      "packing_inr": 80.0
+    },
+    {
+      "market_id": "KA-KOLAR-BANGARPET",
+      "name": "Bangarpet APMC",
+      "district": "Kolar",
+      "latitude": 12.9916,
+      "longitude": 78.178,
+      "distance_km": 34.0,
+      "duration_minutes": 49,
+      "operating_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "commission_rate": 0.016,
+      "fixed_transport_inr": 400.0,
+      "variable_transport_inr_per_km": 10.0,
+      "handling_inr": 120.0,
+      "packing_inr": 80.0
+    },
+    {
+      "market_id": "KA-KOLAR-MULBAGAL",
+      "name": "Mulbagal APMC",
+      "district": "Kolar",
+      "latitude": 13.1635,
+      "longitude": 78.3935,
+      "distance_km": 46.0,
+      "duration_minutes": 63,
+      "operating_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "commission_rate": 0.016,
+      "fixed_transport_inr": 470.0,
+      "variable_transport_inr_per_km": 10.5,
+      "handling_inr": 130.0,
+      "packing_inr": 80.0
+    },
+    {
+      "market_id": "KA-BENGALURU-KR-MARKET",
+      "name": "Bengaluru K.R. Market",
+      "district": "Bengaluru Urban",
+      "latitude": 12.9634,
+      "longitude": 77.5777,
+      "distance_km": 72.0,
+      "duration_minutes": 112,
+      "operating_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "commission_rate": 0.018,
+      "fixed_transport_inr": 620.0,
+      "variable_transport_inr_per_km": 12.0,
+      "handling_inr": 180.0,
+      "packing_inr": 100.0
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "KA-KOLAR-KOLAR-d0",
+      "market_id": "KA-KOLAR-KOLAR",
+      "day": 0,
+      "sale_window": "Today, 9:00 AM to 11:00 AM",
+      "is_open": true,
+      "is_baseline": true
+    },
+    {
+      "action_id": "KA-KOLAR-KOLAR-d1",
+      "market_id": "KA-KOLAR-KOLAR",
+      "day": 1,
+      "sale_window": "Tomorrow, 7:00 AM to 10:00 AM",
+      "is_open": true,
+      "is_baseline": false
+    },
+    {
+      "action_id": "KA-CHIKKABALLAPUR-CHINTAMANI-d1",
+      "market_id": "KA-CHIKKABALLAPUR-CHINTAMANI",
+      "day": 1,
+      "sale_window": "Tomorrow, 6:30 AM to 9:00 AM",
+      "is_open": true,
+      "is_baseline": false
+    },
+    {
+      "action_id": "KA-KOLAR-BANGARPET-d1",
+      "market_id": "KA-KOLAR-BANGARPET",
+      "day": 1,
+      "sale_window": "Tomorrow, 7:00 AM to 9:30 AM",
+      "is_open": true,
+      "is_baseline": false
+    },
+    {
+      "action_id": "KA-KOLAR-MULBAGAL-d2",
+      "market_id": "KA-KOLAR-MULBAGAL",
+      "day": 2,
+      "sale_window": "Day 2, 6:30 AM to 9:00 AM",
+      "is_open": true,
+      "is_baseline": false
+    },
+    {
+      "action_id": "KA-BENGALURU-KR-MARKET-d1",
+      "market_id": "KA-BENGALURU-KR-MARKET",
+      "day": 1,
+      "sale_window": "Tomorrow, 5:30 AM to 8:30 AM",
+      "is_open": true,
+      "is_baseline": false
+    },
+    {
+      "action_id": "KA-KOLAR-BANGARPET-d3",
+      "market_id": "KA-KOLAR-BANGARPET",
+      "day": 3,
+      "sale_window": "Day 3, 7:00 AM to 9:30 AM",
+      "is_open": false,
+      "is_baseline": false
+    }
+  ],
+  "forecasts": [
+    {
+      "action_id": "KA-KOLAR-KOLAR-d0",
+      "market_id": "KA-KOLAR-KOLAR",
+      "day": 0,
+      "p10": 1710,
+      "p50": 1760,
+      "p90": 1810
+    },
+    {
+      "action_id": "KA-KOLAR-KOLAR-d1",
+      "market_id": "KA-KOLAR-KOLAR",
+      "day": 1,
+      "p10": 1620,
+      "p50": 1840,
+      "p90": 2070
+    },
+    {
+      "action_id": "KA-CHIKKABALLAPUR-CHINTAMANI-d1",
+      "market_id": "KA-CHIKKABALLAPUR-CHINTAMANI",
+      "day": 1,
+      "p10": 2180,
+      "p50": 2460,
+      "p90": 2780
+    },
+    {
+      "action_id": "KA-KOLAR-BANGARPET-d1",
+      "market_id": "KA-KOLAR-BANGARPET",
+      "day": 1,
+      "p10": 1950,
+      "p50": 2310,
+      "p90": 2660
+    },
+    {
+      "action_id": "KA-KOLAR-MULBAGAL-d2",
+      "market_id": "KA-KOLAR-MULBAGAL",
+      "day": 2,
+      "p10": 1450,
+      "p50": 2780,
+      "p90": 3900
+    },
+    {
+      "action_id": "KA-BENGALURU-KR-MARKET-d1",
+      "market_id": "KA-BENGALURU-KR-MARKET",
+      "day": 1,
+      "p10": 1500,
+      "p50": 3070,
+      "p90": 4300
+    },
+    {
+      "action_id": "KA-KOLAR-BANGARPET-d3",
+      "market_id": "KA-KOLAR-BANGARPET",
+      "day": 3,
+      "p10": 1800,
+      "p50": 2500,
+      "p90": 3300
+    }
+  ],
+  "assumptions": [
+    "Whole-lot, single-trip finite-horizon action optimizer",
+    "Spoilage reduces sellable quantity once and is not double counted",
+    "Transport, commission, handling and packing are included before comparison",
+    "Price scenarios preserve cross-market and time correlation through a Gaussian copula",
+    "This bundled replay is synthetic and cannot support a historical uplift claim"
+  ],
+  "variety": "other",
+  "origin_aliases": [
+    "Kolar",
+    "Kolar, Karnataka"
+  ]
+}
