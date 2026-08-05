@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "weekday_convention": "Monday=0",
+  "classification": "prototype_assumption",
+  "markets": {
+    "KA-KOLAR-KOLAR": [0, 1, 2, 3, 4, 5, 6],
+    "KA-CHIKKABALLAPUR-CHINTAMANI": [0, 1, 2, 3, 4, 5],
+    "KA-KOLAR-BANGARPET": [0, 1, 2, 3, 4, 5],
+    "KA-KOLAR-MULBAGAL": [0, 1, 2, 3, 4, 5]
+  },
+  "warning": "Weekly defaults do not encode holidays. Frozen replays may explicitly close an action."
+}

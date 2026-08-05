@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fasal immutable market snapshot manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "snapshot_id", "source_name", "source_description", "source_url",
+    "accessed_at", "original_filename", "license_or_usage_note", "sha256", "raw_bytes",
+    "row_count", "date_range", "crop_coverage", "variety_coverage", "market_coverage",
+    "rejection_count", "rejection_reasons", "missing_day_policy", "unit_policy",
+    "manual_mapping", "evidence_classification", "claim_safe"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "snapshot_id": {"type": "string", "pattern": "^agmarknet-[a-f0-9]{16}$"},
+    "source_name": {"type": "string", "minLength": 1},
+    "source_description": {"type": "string", "minLength": 1},
+    "source_url": {"type": ["string", "null"]},
+    "accessed_at": {"type": "string", "format": "date-time"},
+    "original_filename": {"type": "string", "minLength": 1},
+    "license_or_usage_note": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "raw_bytes": {"type": "integer", "minimum": 1},
+    "row_count": {"type": "integer", "minimum": 0},
+    "date_range": {"type": "object"},
+    "crop_coverage": {"type": "array", "items": {"type": "string"}},
+    "variety_coverage": {"type": "array", "items": {"type": "string"}},
+    "market_coverage": {"type": "object"},
+    "rejection_count": {"type": "integer", "minimum": 0},
+    "rejection_reasons": {"type": "object"},
+    "missing_day_policy": {"const": "no_interpolation"},
+    "unit_policy": {"const": "source_values_are_INR_per_quintal_no_conversion"},
+    "manual_mapping": {"type": "string"},
+    "evidence_classification": {"const": "historical_replay"},
+    "claim_safe": {"const": false}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Fasal Risk-Aware Market Routing",
+  "short_name": "Fasal",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f2e8",
+  "theme_color": "#143c2d",
+  "description": "One safe, explainable market and timing decision for a perishable harvest.",
+  "icons": [
+    {"src": "/static/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

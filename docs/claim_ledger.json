@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "claim_id": "SYN-EVAL-DAYS",
+      "exact_wording": "Synthetic engineering evaluation covers 146 replay decision days.",
+      "source_artifact": "metrics/synthetic_backtest.json",
+      "source_sha256": "dd819edca726ecf547deabd1f846754f00b28eccc0ebfd4a0e6a74a9c9fd3a8b",
+      "json_path": "/evaluation_days",
+      "expected_value": 146,
+      "tolerance": 0,
+      "evidence_classification": "synthetic_fixture",
+      "permitted_surfaces": ["judge_evidence", "technical_documentation", "synthetic_badge"],
+      "blocked_surfaces": ["historical_impact", "farmer_income_claim", "live_result"],
+      "required_warning": "generated market series"
+    },
+    {
+      "claim_id": "SYN-PROBABILITY",
+      "exact_wording": "In the synthetic engineering evaluation, Fasal beats the local baseline in the artifact-reported share of cases.",
+      "source_artifact": "metrics/synthetic_backtest.json",
+      "source_sha256": "dd819edca726ecf547deabd1f846754f00b28eccc0ebfd4a0e6a74a9c9fd3a8b",
+      "json_path": "/metrics/probability_better_than_baseline",
+      "expected_value": 0.8836,
+      "tolerance": 0.0001,
+      "evidence_classification": "synthetic_fixture",
+      "permitted_surfaces": ["judge_evidence", "technical_documentation"],
+      "blocked_surfaces": ["historical_impact", "farmer_income_claim", "live_result"],
+      "required_warning": "generated market series"
+    },
+    {
+      "claim_id": "SYN-CALIBRATION",
+      "exact_wording": "Synthetic interval coverage is reported with a calibration warning.",
+      "source_artifact": "metrics/synthetic_backtest.json",
+      "source_sha256": "dd819edca726ecf547deabd1f846754f00b28eccc0ebfd4a0e6a74a9c9fd3a8b",
+      "json_path": "/forecast_evaluation/empirical_interval_coverage",
+      "expected_value": 0.961,
+      "tolerance": 0.0001,
+      "evidence_classification": "synthetic_fixture",
+      "permitted_surfaces": ["judge_evidence", "technical_documentation"],
+      "blocked_surfaces": ["forecast_accuracy_marketing", "historical_impact"],
+      "required_warning": "generated market series"
+    }
+  ]
+}
