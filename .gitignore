@@ -1,0 +1,105 @@
+# Public repository policy
+# Keep source, tests, CI, runtime fixtures, migrations, root README, license,
+# changelog, and essential machine-readable evidence. Exclude local/session
+# material, credentials, generated output, and private working documents.
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+credentials/
+
+# Codex, agent, prompt, and session residue
+.codex/
+.claude/
+.cursor/
+.agents/
+*prompt*.txt
+*prompt*.md
+pasted-text*
+SESSION_*.md
+SESSION_*.txt
+AUDIT_REPORT.md
+BUILD_REPORT.md
+SUBMISSION_READINESS_REPORT.md
+
+# Internal strategy packs and nonessential documentation
+docs/winning-pack/
+docs/*.md
+data/README.md
+metrics/README.md
+
+# Judge-portal copy and generated media are kept out of the public code push.
+# Retain only the deployment contract and canonical machine-readable receipt.
+submission/*
+!submission/DEPLOYMENT.md
+!submission/artifacts/
+submission/artifacts/*
+!submission/artifacts/demo_receipt.json
+scripts/validate_submission.py
+
+# Machine-specific engineering measurements
+metrics/browser_report.json
+metrics/performance_report.json
+metrics/reliability_report.json
+
+# Python environments, bytecode, test, type, and coverage output
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+*.egg-info/
+build/
+
+# Runtime state and generated user data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+logs/
+*.log
+tmp/
+temp/
+
+# Release archives and generated packages
+dist/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.sha256
+
+# JavaScript dependencies and build output
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+playwright-report/
+test-results/
+
+# Editors and operating-system metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
